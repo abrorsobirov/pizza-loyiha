@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { onBack } from "../lib.js";
 import Icon from "./Icon.jsx";
+import Photo from "./Photo.jsx";
 import Price from "./Price.jsx";
 
 export default function StoryViewer({ products, startIndex, onClose, onOpen }) {
@@ -30,7 +31,7 @@ export default function StoryViewer({ products, startIndex, onClose, onOpen }) {
       <button className="round close" aria-label="Yopish" onClick={onClose}>
         <Icon name="close" size={20} />
       </button>
-      <img key={product.id} src={product.imageUrl} alt="" />
+      <Photo key={product.id} product={product} className="story-photo" />
       <h2>{product.name}</h2>
       <Price product={product} />
       <button className="primary" onClick={() => onOpen(product)}>Batafsil ko'rish</button>

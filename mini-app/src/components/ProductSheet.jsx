@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ingredients, onBack, sum } from "../lib.js";
 import Icon from "./Icon.jsx";
+import Photo from "./Photo.jsx";
 import Price from "./Price.jsx";
 
 export default function ProductSheet({ product, onClose, onAdd }) {
@@ -18,7 +19,7 @@ export default function ProductSheet({ product, onClose, onAdd }) {
         <button className="round close" aria-label="Yopish" onClick={onClose}>
           <Icon name="close" size={20} />
         </button>
-        <img className="sheet-photo" src={product.imageUrl} alt={product.name} />
+        <Photo product={product} className="sheet-photo" alt={product.name} />
         <div className="sheet-head">
           <h2>{product.name}</h2>
           <Price product={product} />

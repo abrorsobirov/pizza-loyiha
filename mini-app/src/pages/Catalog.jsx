@@ -1,5 +1,6 @@
 import { useState } from "react";
-import Icon from "../components/Icon.jsx";
+import AddButton from "../components/AddButton.jsx";
+import Photo from "../components/Photo.jsx";
 import Price from "../components/Price.jsx";
 
 const ALL = "Barchasi";
@@ -20,18 +21,18 @@ export default function Catalog({ products, onOpen, onAdd }) {
         ))}
       </div>
       {products.length === 0 && <p className="empty">Menyu hozircha bo'sh. Keyinroq kirib ko'ring.</p>}
-      <div className="grid">
+      <div className="menu">
         {visible.map((product) => (
           <article key={product.id} className="card">
             <button className="card-open" onClick={() => onOpen(product)}>
-              <img src={product.imageUrl} alt="" loading="lazy" />
-              <h2>{product.name}</h2>
-              <Price product={product} />
+              <Photo product={product} loading="lazy" />
+              <span className="card-text">
+                <h2>{product.name}</h2>
+                <span className="card-desc">{product.description}</span>
+                <Price product={product} />
+              </span>
             </button>
-            <button className="round add" aria-label={`${product.name}: savatchaga qo'shish`}
-              onClick={() => onAdd(product)}>
-              <Icon name="plus" size={20} />
-            </button>
+            <AddButton product={product} onAdd={onAdd} />
           </article>
         ))}
       </div>

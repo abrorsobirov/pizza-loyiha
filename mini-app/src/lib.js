@@ -7,9 +7,10 @@ export function setupTelegram() {
   tg.ready();
   tg.expand();
   if (supports("6.1")) {
-    tg.setHeaderColor("#ffffff");
-    tg.setBackgroundColor("#ffffff");
+    tg.setHeaderColor("#0f0c0b");
+    tg.setBackgroundColor("#0f0c0b");
   }
+  if (supports("7.10")) tg.setBottomBarColor?.("#0f0c0b");
   if (supports("7.7")) tg.disableVerticalSwipes();
 }
 

@@ -18,6 +18,7 @@ const telegramName = tg?.initDataUnsafe?.user?.first_name ?? "";
 
 export default function App() {
   const [onboarded, setOnboarded] = useState(() => store.get("onboarded", false));
+  const [welcomed, setWelcomed] = useState(false);
   const [tab, setTab] = useState("home");
   const [menu, setMenu] = useState(null);
   const [menuError, setMenuError] = useState("");
@@ -50,6 +51,12 @@ export default function App() {
 
   useEffect(() => { store.set("cart", cart); }, [cart]);
   useEffect(() => { window.scrollTo(0, 0); }, [tab]);
+
+  const enter = useCallback(() => {
+    store.set("onboarded", true);
+    setOnboarded(true);
+    setWelcomed(true);
+  }, []);
 
   const say = (message) => {
     clearTimeout(toastTimer.current);
@@ -89,8 +96,8 @@ export default function App() {
     if (inTelegram) setTimeout(() => tg.close(), 1600);
   };
 
-  if (!onboarded) {
-    return <Onboarding onDone={() => { store.set("onboarded", true); setOnboarded(true); }} />;
+  if (!welcomed) {
+    return <Onboarding returning={onboarded} brandName={menu?.brandName ?? ""} onDone={enter} />;
   }
   if (ordered) {
     return (
@@ -122,7 +129,7 @@ export default function App() {
   return (
     <>
       {tab === "home" && (
-        <Home menu={menu} userName={telegramName || "mehmon"} onOrder={() => setTab("catalog")} onOpenProduct={setSheet} />
+        <Home menu={menu} userName={telegramName || "mehmon"} onOrder={() => setTab("catalog")} onOpenProduct={setSheet} onAdd={add} />
       )}
       {tab === "catalog" && <Catalog products={menu.products} onOpen={setSheet} onAdd={add} />}
       {tab === "cart" && (

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Icon from "../components/Icon.jsx";
+import Photo from "../components/Photo.jsx";
 import Stepper from "../components/Stepper.jsx";
 import { api, getPoint, inTelegram, sum } from "../lib.js";
 
@@ -74,7 +75,7 @@ export default function Cart({ menu, cart, setQuantity, cola, setCola, profile, 
       <ul className="lines">
         {lines.map((p) => (
           <li key={p.id}>
-            <img src={p.imageUrl} alt="" />
+            <Photo product={p} />
             <div>
               <h2>{p.name}</h2>
               <span>{sum(p.newPrice * cart[p.id])}</span>
