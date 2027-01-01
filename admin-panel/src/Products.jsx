@@ -39,7 +39,7 @@ function ProductForm({ product, categories, onClose, onSaved }) {
   return (
     <dialog ref={dialog} onClose={onClose} aria-label="Pizza ma'lumotlari">
       <form onSubmit={submit}>
-        <h2>{product ? "Pizzani tahrirlash" : "Yangi pizza"}</h2>
+        <h2>{product ? "Taomni tahrirlash" : "Yangi taom"}</h2>
         <label>Nomi<input required maxLength={80} {...field("name")} /></label>
         <label>
           Kategoriyasi
@@ -93,11 +93,11 @@ export default function Products() {
     <main>
       <div className="title">
         <h1>Mahsulotlar</h1>
-        <button className="primary" onClick={() => setEditing({})}>Pizza qo'shish</button>
+        <button className="primary" onClick={() => setEditing({})}>Taom qo'shish</button>
       </div>
       {error && <p className="error" role="alert">{error}</p>}
       {!products && !error && <p className="empty">Yuklanmoqda…</p>}
-      {products?.length === 0 && <p className="empty">Menyu bo'sh. Birinchi pizzani qo'shing.</p>}
+      {products?.length === 0 && <p className="empty">Menyu bo'sh. Birinchi taomni qo'shing.</p>}
       {products?.length > 0 && (
         <table>
           <thead>

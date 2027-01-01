@@ -25,14 +25,14 @@ export default function Home({ menu, userName, onOrder, onOpenProduct, onAdd }) 
       <div className="stories">
         {stories.map((product, index) => (
           <button key={product.id} onClick={() => setStory(index)}>
-            <span className="ring"><Photo product={product} /></span>
+            <span className="ring"><Photo size={160} product={product} /></span>
             {product.name}
           </button>
         ))}
       </div>
 
       <section className="hero">
-        {star && <Photo product={star} className="hero-pic" />}
+        {star && <Photo size={900} product={star} className="hero-pic" />}
         <div className="hero-text">
           <h1>Bugun qaysi <em>pizzani yeymiz?</em></h1>
           <button className="primary" onClick={onOrder}>Yangi buyurtma berish</button>
@@ -41,7 +41,7 @@ export default function Home({ menu, userName, onOrder, onOpenProduct, onAdd }) 
 
       {deals.length > 0 && (
         <section className="deals">
-          <h2>Chegirmadagi pizzalar</h2>
+          <h2>Chegirmalar</h2>
           <ul>
             {deals.map((product) => (
               <li key={product.id}>

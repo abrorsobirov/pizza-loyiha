@@ -19,7 +19,7 @@ export default function ProductSheet({ product, onClose, onAdd }) {
         <button className="round close" aria-label="Yopish" onClick={onClose}>
           <Icon name="close" size={20} />
         </button>
-        <Photo product={product} className="sheet-photo" alt={product.name} />
+        <Photo size={900} product={product} className="sheet-photo" alt={product.name} />
         <div className="sheet-head">
           <h2>{product.name}</h2>
           <Price product={product} />

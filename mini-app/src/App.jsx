@@ -79,13 +79,13 @@ export default function App() {
 
   const repeat = (order) => {
     const available = new Set(menu.products.map((p) => p.id));
-    const pizzas = order.items.filter((i) => i.productId);
-    const found = pizzas.filter((i) => available.has(i.productId));
-    if (found.length === 0) return say("Bu pizzalar hozir menyuda yo'q");
+    const dishes = order.items.filter((i) => i.productId);
+    const found = dishes.filter((i) => available.has(i.productId));
+    if (found.length === 0) return say("Bu taomlar hozir menyuda yo'q");
     setCart(Object.fromEntries(found.map((i) => [i.productId, i.quantity])));
     setCola(order.items.some((i) => !i.productId));
     setTab("cart");
-    if (found.length < pizzas.length) say("Menyuda yo'q pizzalar qo'shilmadi");
+    if (found.length < dishes.length) say("Menyuda yo'q taomlar qo'shilmadi");
   };
 
   const finish = (saved) => {

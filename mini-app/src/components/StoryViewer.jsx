@@ -31,7 +31,7 @@ export default function StoryViewer({ products, startIndex, onClose, onOpen }) {
       <button className="round close" aria-label="Yopish" onClick={onClose}>
         <Icon name="close" size={20} />
       </button>
-      <Photo key={product.id} product={product} className="story-photo" />
+      <Photo size={900} key={product.id} product={product} className="story-photo" />
       <h2>{product.name}</h2>
       <Price product={product} />
       <button className="primary" onClick={() => onOpen(product)}>Batafsil ko'rish</button>

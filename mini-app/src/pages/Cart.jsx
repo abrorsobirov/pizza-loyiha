@@ -28,7 +28,7 @@ export default function Cart({ menu, cart, setQuantity, cola, setCola, profile, 
         <h1>Savatcha</h1>
         <div className="empty">
           <p>Savatchangiz hali bo'sh.</p>
-          <button className="primary" onClick={onCatalog}>Pizza tanlash</button>
+          <button className="primary" onClick={onCatalog}>Menyuni ochish</button>
         </div>
       </main>
     );
@@ -75,7 +75,7 @@ export default function Cart({ menu, cart, setQuantity, cola, setCola, profile, 
       <ul className="lines">
         {lines.map((p) => (
           <li key={p.id}>
-            <Photo product={p} />
+            <Photo size={160} product={p} />
             <div>
               <h2>{p.name}</h2>
               <span>{sum(p.newPrice * cart[p.id])}</span>

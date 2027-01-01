@@ -56,7 +56,7 @@ export async function createOrder(req, res) {
     }
     const sum = (quantities.get(productId) ?? 0) + quantity;
     if (!Number.isInteger(quantity) || quantity < 1 || sum > config.maxQuantity) {
-      return bad(res, `Har bir pizzadan ko'pi bilan ${config.maxQuantity} ta olish mumkin`);
+      return bad(res, `Har bir taomdan ko'pi bilan ${config.maxQuantity} ta olish mumkin`);
     }
     quantities.set(productId, sum);
   }
@@ -64,7 +64,7 @@ export async function createOrder(req, res) {
   // Narx faqat bazadan olinadi, mijoz yuborgan narxga ishonilmaydi
   const products = await Product.findByIds([...quantities.keys()]);
   if (products.length !== quantities.size) {
-    return res.status(409).json({ error: "Ba'zi pizzalar menyudan olib tashlangan", code: "MENU_CHANGED" });
+    return res.status(409).json({ error: "Ba'zi taomlar menyudan olib tashlangan", code: "MENU_CHANGED" });
   }
   const lines = products.map((p) => ({
     productId: p.id,
