@@ -11,6 +11,11 @@ export default {
   brandName: env.BRAND_NAME || "Pizza Uyi",
   cola: { name: "Kola", price: 5000 },
   maxQuantity: 20,
+  // Menyudagi tartib. Ro'yxatda yo'q kategoriyalar oxirida turadi
+  categoryOrder: [
+    "Klassik", "Go'shtli", "Pishloqli", "Tovuqli", "Dengiz taomlari",
+    "Gazaklar", "Ichimliklar", "Shirinliklar",
+  ],
 
   // Vercel'dagi Environment Variables orqali keladi
   botToken,
