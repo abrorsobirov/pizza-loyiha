@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Mijozlar
+model User {
+  id         Int      @id @default(autoincrement())
+  telegramId String   @unique
+  name       String
+  phone      String?
+  createdAt  DateTime @default(now())
+  orders     Order[]
+}
+
+// Pizzalar
+model Product {
+  id          Int      @id @default(autoincrement())
+  imageUrl    String
+  name        String
+  description String // tarkibi, vergul bilan: "Motsarella, pomidor, rayhon"
+  oldPrice    Int?
+  newPrice    Int
+  category    String
+  createdAt   DateTime @default(now())
+}
+
+// Buyurtmalar
+model Order {
+  id        Int         @id @default(autoincrement())
+  userId    Int
+  user      User        @relation(fields: [userId], references: [id])
+  items     Json
+  total     Int
+  location  Json
+  status    OrderStatus @default(kutilmoqda)
+  createdAt DateTime    @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+enum OrderStatus {
+  kutilmoqda
+  yetkazildi
+}
